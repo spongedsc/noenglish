@@ -1,6 +1,7 @@
 import discord
 import json
 import os
+import re
 import requests
 from discord.ext import commands
 from dotenv import load_dotenv
@@ -9,18 +10,16 @@ from pathlib import Path
 intents = discord.Intents.default()
 intents.message_content = True
 client = commands.Bot(command_prefix="[[", intents=intents)
+words: list[str]
 
-with open(Path(__file__).parent / "silly_words.json") as f:
-    words = (
-        list(
-            requests.get(
-                "https://raw.githubusercontent.com/dwyl/english-words/master/words_dictionary.json"
-            )
-            .json()
-            .keys()
-        )
-        + json.load(f)["words"]
-    )
+with open(Path(__file__).parent / "silly_words.json", encoding="utf-8") as f:
+    words = json.load(f)["words"]
+
+with open("/usr/share/dict/words") as f:  # system file so use system encoding
+    words += f.read().splitlines()
+
+words = [re.sub(r'[^a-z]', '', word.lower().strip()) for word in words]
+words = [word for word in words if word]
 
 
 @client.listen("on_message")
@@ -58,7 +57,7 @@ async def on_message(msg: discord.Message) -> None:
             except discord.Forbidden:
                 await msg.channel.send(
                     "I DON'T HAVE DELETE PERMISSIONS PLEASE SAVE ME"
-                )  # great error message
+                )
             except Exception as e:
                 await msg.channel.send(
                     f"PYTHON ERROR ||{type(e)}: {e}||"
