@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import re
+import sys
 from pathlib import Path
 
 import discord
@@ -74,4 +75,8 @@ async def on_message(msg: discord.Message) -> None:
 
 def main() -> None:
     load_dotenv()
-    client.run(os.getenv("DISCORD_TOKEN", "xxx"), log_handler=None)
+    token: str | None = os.getenv("DISCORD_TOKEN")
+    if token is None:
+        logger.critical("no token! please set one in your .env or as an environment variable!")
+        sys.exit(1)
+    client.run(token, log_handler=None)
