@@ -21,7 +21,7 @@ with open(Path(__file__).parent / "silly_words.json", encoding="utf-8") as f:
 with open("/usr/share/dict/words") as f:  # system file so use system encoding
     words += f.read().splitlines()
 
-words = [re.sub(r'[^a-z]', '', word.lower().strip()) for word in words]
+words = [re.sub(r"[^a-z]", "", word.lower().strip()) for word in words]
 words = [word for word in words if word]
 
 
@@ -58,13 +58,9 @@ async def on_message(msg: discord.Message) -> None:
             try:
                 await msg.delete()
             except discord.Forbidden:
-                await msg.channel.send(
-                    "I DON'T HAVE DELETE PERMISSIONS PLEASE SAVE ME"
-                )
+                await msg.channel.send("I DON'T HAVE DELETE PERMISSIONS PLEASE SAVE ME")
             except Exception as e:  # noqa
-                await msg.channel.send(
-                    f"PYTHON ERROR ||{type(e)}: {e}||"
-                )
+                await msg.channel.send(f"PYTHON ERROR ||{type(e)}: {e}||")
             break  # :P
 
 
