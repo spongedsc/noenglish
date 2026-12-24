@@ -2,6 +2,7 @@
 # Copyright(c) 2024-2026 spongedsc contributors
 
 import json
+import logging
 import os
 import re
 from pathlib import Path
@@ -9,6 +10,12 @@ from pathlib import Path
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
+
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s | %(name)s | %(levelname)s | %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -34,10 +41,10 @@ async def on_message(msg: discord.Message) -> None:
     ):
         return
 
-    print("message!")
+    logger.info("message!")
 
     if msg.author.bot:
-        print("bot :(")
+        logger.info("bot :(")
         return
 
     msg_content = msg.content
@@ -49,15 +56,16 @@ async def on_message(msg: discord.Message) -> None:
     msg_content = msg_content.split()
 
     for word in msg_content:
-        print(word)
-        print(type(words))
+        logger.debug(word)
+        logger.debug(type(words))
 
         if word.strip() in words:
-            print("english!")
+            logger.info("english!")
             # send message to gulag
             try:
                 await msg.delete()
             except discord.Forbidden:
+                logger.error("403 on msg.delete()")
                 await msg.channel.send("I DON'T HAVE DELETE PERMISSIONS PLEASE SAVE ME")
             except Exception as e:  # noqa
                 await msg.channel.send(f"PYTHON ERROR ||{type(e)}: {e}||")
@@ -66,4 +74,4 @@ async def on_message(msg: discord.Message) -> None:
 
 def main() -> None:
     load_dotenv()
-    client.run(os.getenv("DISCORD_TOKEN", "xxx"))
+    client.run(os.getenv("DISCORD_TOKEN", "xxx"), log_handler=None)
