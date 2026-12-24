@@ -1,10 +1,11 @@
-FROM python:3.9
+FROM python:3.12
 
 WORKDIR /app
 
 COPY ["requirements.txt", "./"]
-RUN pip install -r requirements.txt
+RUN pip install --upgrade pip
+RUN pip install uv
 
 COPY . .
 
-CMD [ "python", "./bot.py" ]
+CMD [ "uv", "run", "noenglish" ]
