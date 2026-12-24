@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: MIT
 # Copyright(c) 2024-2026 spongedsc contributors
 
-import discord
 import json
 import os
 import re
-import requests
+from pathlib import Path
+
+import discord
 from discord.ext import commands
 from dotenv import load_dotenv
-from pathlib import Path
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -30,7 +30,7 @@ async def on_message(msg: discord.Message) -> None:
     await client.process_commands(msg)
     if (
         str(msg.channel.id) != os.getenv("CHANNEL_ID")
-        and not os.getenv("CHANNEL_ID") == "everywhere"
+        and os.getenv("CHANNEL_ID") != "everywhere"
     ):
         return
 
@@ -61,7 +61,7 @@ async def on_message(msg: discord.Message) -> None:
                 await msg.channel.send(
                     "I DON'T HAVE DELETE PERMISSIONS PLEASE SAVE ME"
                 )
-            except Exception as e:
+            except Exception as e:  # noqa
                 await msg.channel.send(
                     f"PYTHON ERROR ||{type(e)}: {e}||"
                 )
