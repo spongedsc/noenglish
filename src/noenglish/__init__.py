@@ -6,12 +6,13 @@ import requests
 from discord.ext import commands
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 
 load_dotenv()
 intents = discord.Intents.default()
 intents.message_content = True
 client = commands.Bot(command_prefix="[[", intents=intents)
-with open("silly_words.json") as f:
+with open(Path(__file__).parent / "silly_words.json") as f:
     words = (
         list(
             requests.get(
