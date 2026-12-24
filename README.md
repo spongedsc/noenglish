@@ -4,7 +4,8 @@ Discord bot that removes all messages that contain any English words, written in
 
 ## How do I use it?
 
-Make sure your bot has the message content intent.
+Make sure your bot has the message content intent and that it permissions to delete
+messages in whatever server it's in.
 
 ### Container (recommended)
 
